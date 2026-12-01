@@ -17,6 +17,8 @@ from extractor import extraer
 from gsheets import Google, cuit_con_guiones, solo_digitos
 
 logging.basicConfig(format="%(asctime)s %(levelname)s %(message)s", level=logging.INFO)
+# httpx loguea la URL completa de cada request a Telegram, que incluye el token del bot
+logging.getLogger("httpx").setLevel(logging.WARNING)
 log = logging.getLogger("bot")
 
 G = Google(C.GOOGLE_CREDENTIALS_JSON, C.SHEET_ID, C.DRIVE_FOLDER_ID)
